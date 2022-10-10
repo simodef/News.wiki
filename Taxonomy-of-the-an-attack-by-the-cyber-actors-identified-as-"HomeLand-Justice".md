@@ -827,6 +827,37 @@ Each encrypted file is given the .lck extension and the contents of each file ar
 
 Separately, the actor ran a batch script (win.bat below) to set a specific desktop background.
 
+The files cl.exe and rwdsk.sys are part of a disk wiper utility that provides raw access to the hard drive for the purposes of wiping data. From the command line the cl.exe file accepts the arguments:
+
+* in
+* un
+* wp <optional argument>
+
+If executed with the in command, the utility will output in start! and installs a hard coded file named rwdsk.sys as a service named RawDisk3. The .SYS file is not extracted from the installer however, but rather the installer looks for the file in the same directory that the cl.exe is executed in. 
+
+![image](https://user-images.githubusercontent.com/115416441/194927289-cd53b3b9-3a20-40ff-bb94-5d2cc8d260d7.png)
+![image](https://user-images.githubusercontent.com/115416441/194927423-85739dbf-b934-47df-8ab0-bc566b851ea5.png)
+
+The un command uninstalls the service, outputting the message “un start!” to the terminal.
+
+The wp command will access the loaded driver for raw disk access.
+
+![image](https://user-images.githubusercontent.com/115416441/194927503-35b60844-6eb2-4f3e-acd1-57a810bbc033.png)
+
+Raw Disk Access
+
+The long hexadecimal string is hard coded in the cl.exe binary.
+
+![image](https://user-images.githubusercontent.com/115416441/194927711-50e1f3e1-0845-4283-9a08-ebcb2a644eaf.png)
+
+The wp command also takes an additional argument as a device path to place after \RawDisk3\ in the output string. It is uncertain what creates this path to a device as the driver tested did not.
+
+The output is “wp starts!” followed by the total bytes of the drive and the time the wipe operation takes.
+
+If the registry key value HKLM\SOFTWARE\EldoS\EventLog is set to “Enabled”, the install will generate an event log if at any time the install produces an error. This log contains an error code DWORD followed by the string ..\..\DriverLibraries\DrvSupLib\install.c. If the system does not have the SOFTWARE\EldoS key, no event logs would be produced. This feature must be a related to the legitimate EldoS utility. 
+
+![image](https://user-images.githubusercontent.com/115416441/194927846-fdbbe91d-529b-42be-8025-185eb7bd4c3e.png)
+
 
 <!--EndFragment-->
 </body>
