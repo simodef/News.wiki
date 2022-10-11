@@ -1,1 +1,1 @@
-Welcome to the News!
+Welcome to the New!
